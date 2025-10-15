@@ -85,25 +85,31 @@ class DeltaNeutralLogic:
         return sorted(viable_pairs)
 
     @staticmethod
-    def get_aster_known_pairs() -> Dict[str, Dict[str, bool]]:
+    def get_extended_known_pairs() -> Dict[str, Dict[str, bool]]:
         """
-        Get currently known trading pairs on Aster DEX.
-        This serves as a fallback when API discovery is not available.
+        Get a fallback set of trading pairs known to exist on Extended Exchange.
+        This is only used when API discovery is not available.
 
         Returns:
             Dict mapping symbol -> {spot: bool, perp: bool}
         """
-        # Known pairs as of implementation (this should be updated as Aster adds more)
+        # Conservative defaults (update as Extended lists more markets)
         known_pairs = {
             'BTCUSDT': {'spot': True, 'perp': True},
             'ETHUSDT': {'spot': True, 'perp': True},
-            'ASTERUSDT': {'spot': True, 'perp': True},
-            'USD1USDT': {'spot': True, 'perp': True},  # Stablecoin pair
-            'XRPUSDT': {'spot': False, 'perp': True},  # Perp only currently
-            # Add more pairs as they become available
+            'SOLUSDT': {'spot': True, 'perp': True},
+            'XRPUSDT': {'spot': True, 'perp': True},
+            'BNBUSDT': {'spot': True, 'perp': True},
         }
 
         return known_pairs
+
+    @staticmethod
+    def get_aster_known_pairs() -> Dict[str, Dict[str, bool]]:
+        """
+        Backwards compatible alias for legacy callers.
+        """
+        return DeltaNeutralLogic.get_extended_known_pairs()
 
     @staticmethod
     def extract_delta_neutral_candidates(known_pairs: Dict[str, Dict[str, bool]]) -> List[str]:

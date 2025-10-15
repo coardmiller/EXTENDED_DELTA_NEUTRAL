@@ -1,8 +1,6 @@
-# ASTER DEX Delta-Neutral Funding Rate Farming Bot
+# Extended Exchange Delta-Neutral Funding Rate Farming Bot
 
-This project is a terminal-based Python application for managing a delta-neutral funding rate farming strategy on the Aster DEX.
-
-**Support this project**: Use referral link https://www.asterdex.com/en/referral/164f81 to get 10% rebate on trading fees (maximum rebate rate for you).
+This project is a terminal-based Python application for managing a delta-neutral funding rate farming strategy on Extended Exchange.
 
 You don't need to run the bot continuously. You can use it to rebalance USDT between Perp and Spot, check the funding rates and opportunities, open and close delta neutral positions, and perform a health check and rebalance once in a while.
 
@@ -16,9 +14,9 @@ The application is built on a modular architecture with clear separation of conc
 
 ### Core Modules
 
-#### 1. The Exchange Gateway: `aster_api_manager.py` (931 lines)
+#### 1. The Exchange Gateway: `extended_api_manager.py` (931 lines)
 
-This module serves as the sole communication layer with the Aster DEX. It provides a high-level, unified API manager that abstracts the complexities of interacting with both the Perpetual and Spot markets.
+This module serves as the sole communication layer with Extended Exchange. It provides a high-level, unified API manager that abstracts the complexities of interacting with both the Perpetual and Spot markets.
 
 **Key Responsibilities:**
 - **Authentication:** Handles the unique Ethereum-based signature mechanism for the perpetuals API and the key/secret-based authentication for the spot API.
@@ -40,7 +38,7 @@ This module contains the pure computational logic for the delta-neutral strategy
 This is the main application that brings the other modules together. It orchestrates the flow of data, presents a terminal-based dashboard to the user, and handles all user interaction.
 
 **Key Responsibilities:**
-- **Integration:** Initializes and manages the `AsterApiManager` and `DeltaNeutralLogic` components.
+- **Integration:** Initializes and manages the `ExtendedApiManager` and `DeltaNeutralLogic` components.
 - **Orchestration:** Runs the main application loop, periodically fetching data, feeding it to the strategy logic, and updating the dashboard.
 - **Interactive Workflows:** Manages user workflows for opening positions, closing positions, analyzing funding, and rebalancing accounts.
 - **Dashboard Rendering:** Coordinates the display of portfolio information by delegating to specialized rendering functions.
@@ -109,7 +107,7 @@ pip install -r requirements.txt
 
 #### 2. Configure Environment Variables
 
-You need to create both **API** and **Pro API** credentials on Aster Finance as shown below:
+You need to create both **API** and **Pro API** credentials on Extended Exchange as shown below:
 
 ![API Management](APIs.png)
 
@@ -121,6 +119,11 @@ API_SIGNER=0x...
 API_PRIVATE_KEY=0x...
 APIV1_PUBLIC_KEY=...
 APIV1_PRIVATE_KEY=...
+# Optional overrides for Extended API hosts
+# EXT_PERP_BASE_URL=https://fapi.extended.exchange
+# EXT_SPOT_BASE_URL=https://sapi.extended.exchange
+# EXT_PERP_WS_BASE_URL=wss://fstream.extended.exchange
+# EXT_SPOT_WS_BASE_URL=wss://sstream.extended.exchange
 ```
 
 See also `.env.example.`
