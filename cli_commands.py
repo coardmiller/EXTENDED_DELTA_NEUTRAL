@@ -7,7 +7,7 @@ Contains standalone command-line interface functions.
 import os
 import asyncio
 from colorama import Fore, Style
-from aster_api_manager import AsterApiManager
+from extended_api_manager import ExtendedApiManager
 from ui_renderers import (
     render_funding_rates_table,
     render_perpetual_positions_table,
@@ -23,7 +23,7 @@ async def check_available_pairs():
     """CLI function to check available pairs that have both spot and perp markets."""
     print(Fore.CYAN + "Checking available delta-neutral pairs..." + Style.RESET_ALL)
 
-    api_manager = AsterApiManager(
+    api_manager = ExtendedApiManager(
         api_user=os.getenv('API_USER'),
         api_signer=os.getenv('API_SIGNER'),
         api_private_key=os.getenv('API_PRIVATE_KEY'),
@@ -55,11 +55,13 @@ async def check_available_pairs():
         await api_manager.close()
 
 
+
+
 async def check_current_positions():
     """CLI function to show current delta-neutral positions."""
     print(Fore.CYAN + "Analyzing current positions..." + Style.RESET_ALL)
 
-    api_manager = AsterApiManager(
+    api_manager = ExtendedApiManager(
         api_user=os.getenv('API_USER'),
         api_signer=os.getenv('API_SIGNER'),
         api_private_key=os.getenv('API_PRIVATE_KEY'),
@@ -68,7 +70,7 @@ async def check_current_positions():
     )
 
     try:
-        print("Fetching comprehensive portfolio data from Aster DEX...")
+        print("Fetching comprehensive portfolio data from Extended Exchange...")
         portfolio_data = await api_manager.get_comprehensive_portfolio_data()
 
         if not portfolio_data:
@@ -121,7 +123,7 @@ async def check_spot_assets():
     """CLI function to show current spot asset balances."""
     print(Fore.CYAN + "Fetching spot asset balances..." + Style.RESET_ALL)
 
-    api_manager = AsterApiManager(
+    api_manager = ExtendedApiManager(
         api_user=os.getenv('API_USER'),
         api_signer=os.getenv('API_SIGNER'),
         api_private_key=os.getenv('API_PRIVATE_KEY'),
@@ -130,7 +132,7 @@ async def check_spot_assets():
     )
 
     try:
-        print("Fetching comprehensive portfolio data from Aster DEX...")
+        print("Fetching comprehensive portfolio data from Extended Exchange...")
         portfolio_data = await api_manager.get_comprehensive_portfolio_data()
 
         if not portfolio_data or 'spot_balances' not in portfolio_data:
@@ -150,7 +152,7 @@ async def check_perpetual_positions():
     """CLI function to show current perpetual positions with detailed PnL analysis."""
     print(Fore.CYAN + "Fetching perpetual positions..." + Style.RESET_ALL)
 
-    api_manager = AsterApiManager(
+    api_manager = ExtendedApiManager(
         api_user=os.getenv('API_USER'),
         api_signer=os.getenv('API_SIGNER'),
         api_private_key=os.getenv('API_PRIVATE_KEY'),
@@ -159,7 +161,7 @@ async def check_perpetual_positions():
     )
 
     try:
-        print("Fetching comprehensive portfolio data from Aster DEX...")
+        print("Fetching comprehensive portfolio data from Extended Exchange...")
         portfolio_data = await api_manager.get_comprehensive_portfolio_data()
 
         if not portfolio_data or 'raw_perp_positions' not in portfolio_data:
@@ -204,7 +206,7 @@ async def check_funding_rates():
     """CLI function to check funding rates for all available pairs."""
     print(Fore.CYAN + "Fetching funding rates for delta-neutral pairs..." + Style.RESET_ALL)
 
-    api_manager = AsterApiManager(
+    api_manager = ExtendedApiManager(
         api_user=os.getenv('API_USER'),
         api_signer=os.getenv('API_SIGNER'),
         api_private_key=os.getenv('API_PRIVATE_KEY'),
@@ -232,7 +234,7 @@ async def check_portfolio_health():
     """CLI function to perform portfolio health check."""
     print(Fore.CYAN + "Performing portfolio health check..." + Style.RESET_ALL)
 
-    api_manager = AsterApiManager(
+    api_manager = ExtendedApiManager(
         api_user=os.getenv('API_USER'),
         api_signer=os.getenv('API_SIGNER'),
         api_private_key=os.getenv('API_PRIVATE_KEY'),
@@ -335,7 +337,7 @@ async def rebalance_usdt_cli():
     """CLI function to rebalance USDT between spot and perpetual accounts 50/50."""
     print(Fore.CYAN + "Rebalancing USDT between spot and perpetual accounts..." + Style.RESET_ALL)
 
-    api_manager = AsterApiManager(
+    api_manager = ExtendedApiManager(
         api_user=os.getenv('API_USER'),
         api_signer=os.getenv('API_SIGNER'),
         api_private_key=os.getenv('API_PRIVATE_KEY'),
@@ -392,7 +394,7 @@ async def open_position_cli(symbol: str, capital: float, auto_confirm: bool = Fa
     """CLI function to open a new delta-neutral position."""
     print(Fore.CYAN + f"Attempting to open a ${capital:.2f} USD position for {symbol}..." + Style.RESET_ALL)
 
-    api_manager = AsterApiManager(
+    api_manager = ExtendedApiManager(
         api_user=os.getenv('API_USER'),
         api_signer=os.getenv('API_SIGNER'),
         api_private_key=os.getenv('API_PRIVATE_KEY'),
@@ -449,7 +451,7 @@ async def close_position_cli(symbol: str, auto_confirm: bool = False):
     """CLI function to close a delta-neutral position."""
     print(Fore.CYAN + f"Attempting to close position for {symbol}..." + Style.RESET_ALL)
 
-    api_manager = AsterApiManager(
+    api_manager = ExtendedApiManager(
         api_user=os.getenv('API_USER'),
         api_signer=os.getenv('API_SIGNER'),
         api_private_key=os.getenv('API_PRIVATE_KEY'),
@@ -480,7 +482,7 @@ async def analyze_fundings_cli(symbol: str):
     """CLI function for non-interactive funding analysis."""
     print(Fore.CYAN + f"Analyzing paid fundings for {symbol}..." + Style.RESET_ALL)
 
-    api_manager = AsterApiManager(
+    api_manager = ExtendedApiManager(
         api_user=os.getenv('API_USER'),
         api_signer=os.getenv('API_SIGNER'),
         api_private_key=os.getenv('API_PRIVATE_KEY'),

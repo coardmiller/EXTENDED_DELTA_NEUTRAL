@@ -22,7 +22,7 @@ except ImportError:
     import termios
     import tty
 
-from aster_api_manager import AsterApiManager
+from extended_api_manager import ExtendedApiManager
 from strategy_logic import DeltaNeutralLogic
 from utils import truncate
 
@@ -66,7 +66,7 @@ class DashboardApp:
 
     def __init__(self, is_test_run=False):
         """Initialize the application, API manager, and initial state."""
-        self.api_manager = AsterApiManager(
+        self.api_manager = ExtendedApiManager(
             api_user=os.getenv('API_USER'),
             api_signer=os.getenv('API_SIGNER'),
             api_private_key=os.getenv('API_PRIVATE_KEY'),
@@ -158,7 +158,7 @@ class DashboardApp:
 
     async def _fetch_and_update_data(self):
         """Fetch all necessary data from the API manager and update state."""
-        self._add_log("Fetching latest portfolio data from Aster DEX...")
+        self._add_log("Fetching latest portfolio data from Extended Exchange...")
 
         portfolio_data = await self.api_manager.get_comprehensive_portfolio_data()
 
